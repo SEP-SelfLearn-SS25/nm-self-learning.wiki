@@ -1,5 +1,5 @@
 This page documents the infrastructure setup for SelfLearn
----
+
 ## ⚙️ Setting up OpenMetadata
 
 1. **Create a directory for OpenMetadata**
