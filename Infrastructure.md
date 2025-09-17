@@ -1,6 +1,6 @@
 This page documents the infrastructure setup for SelfLearn
 
-## ⚙️ Setting up OpenMetadata
+## Setting up OpenMetadata
 
 1. **Create a directory for OpenMetadata**
 
@@ -25,7 +25,7 @@ This page documents the infrastructure setup for SelfLearn
     - Username: `admin`
     - Password: `admin`
 
-## 🔗 Connecting Postgres Database to OpenMetadata
+## Connecting Postgres Database to OpenMetadata
 
 1. **Log in to OpenMetadata**
     - URL: [http://147.172.178.48:8585](http://147.172.178.48:8585)        
@@ -39,11 +39,8 @@ This page documents the infrastructure setup for SelfLearn
     - **Password:** `password`       
     - **Host and Port:** `host.docker.internal:5432`
     - **Database:** `SelfLearningDb` _(select “Ingest All Databases” if multiple schemas should be included)_
-        
 
----
-
-✅ With this setup:
+## With this setup:
 
 - OpenMetadata runs in a **dedicated containerized environment** (with MySQL as backend).
 - Our **SelfLearn Postgres database** is connected as a data source.
