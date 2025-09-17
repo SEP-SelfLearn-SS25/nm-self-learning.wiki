@@ -15,8 +15,7 @@ The _SelfLearn_ platform collects, stores, and analyzes educational data. Withou
 
 - **Unclear data definitions** (different interpretations of the same term)   
 - **Data silos** (knowledge trapped in one system or team)   
-- **Quality issues** (incomplete or outdated information)
-    
+- **Quality issues** (incomplete or outdated information)    
 - **Compliance risks** (improper handling of sensitive data)
     
 
