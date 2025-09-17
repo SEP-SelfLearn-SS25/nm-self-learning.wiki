@@ -3,8 +3,10 @@ This page documents the infrastructure setup for SelfLearn
 ## ⚙️ Setting up OpenMetadata
 
 1. **Create a directory for OpenMetadata**
+
     `mkdir openmetadata-docker && cd openmetadata-docker`
 2. **Download the Docker Compose file from GitHub Releases**
+
     `curl -sL -o docker-compose.yml https://github.com/open-metadata/OpenMetadata/releases/download/1.9.7-release/docker-compose.yml`
     > **Note:** OpenMetadata requires a **MySQL database** for its internal metadata storage.  
     > We use MySQL here because our Postgres instance is already in use by SelfLearn.
