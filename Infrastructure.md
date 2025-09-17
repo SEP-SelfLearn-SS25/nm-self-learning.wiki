@@ -24,9 +24,6 @@ This page documents the infrastructure setup for SelfLearn
     - URL: [http://147.172.178.48:8080](http://147.172.178.48:8080)    
     - Username: `admin`
     - Password: `admin`
-        
-
----
 
 ## 🔗 Connecting Postgres Database to OpenMetadata
 
