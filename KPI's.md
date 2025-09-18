@@ -1,4 +1,5 @@
-aiming for the following KPI's
+aiming for the following KPI's:
+# KPIs for Students
 ## Engagement & Activity
 - Learning Time Distribution
 	- You don’t have real session start/end in `Session` → instead use `EventLog.createdAt`.
