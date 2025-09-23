@@ -1,3 +1,4 @@
+WIP Document
 # Requirements Specification
 
 This document outlines the detailed requirements for the new dashboard features. Its structure is designed to ensure clarity, prioritization, and traceability to project management (Jira) and quality assurance (Acceptance Criteria), as per the project guidelines.
