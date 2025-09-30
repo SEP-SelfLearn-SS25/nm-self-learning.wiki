@@ -68,7 +68,7 @@ The final implementation of the data visualizations is dependent on the actual d
 | SD-AC2  | A student clicks on the “Study Time Heatmap” widget.             | The system navigates to the Detailed Heatmap page at `/learning-analytics/heatmap`. |
 | SD-AC3  | The Detailed Heatmap filter is applied.                          | Data updates according to the selected filter.    |  
 
-⚠️ **Note:** Acceptance criteria are yet to be implemented, as the project has not entered the testing phase. Requirements may be refined once data endpoints are finalized.  
+**Note:** Acceptance criteria are yet to be implemented, as the project has not entered the testing phase. Requirements may be refined once data endpoints are finalized.  
 
 ---
 
@@ -90,7 +90,7 @@ The final implementation of the data visualizations is dependent on the actual d
 | CC-AC1  | A course creator logs in and navigates to their dashboard.       | Completion Rate, Average Completion Rate, Analysis, and Overview components are visible. |
 | CC-AC2  | A course has fewer than 5 students enrolled.                     | Average Completion Rate for that course is not displayed. |
 
-⚠️ **Note:** Acceptance criteria are yet to be implemented, as the project has not entered the testing phase. Requirements may be refined once data endpoints are finalized.  
+**Note:** Acceptance criteria are yet to be implemented, as the project has not entered the testing phase. Requirements may be refined once data endpoints are finalized.  
 
 ---
 
