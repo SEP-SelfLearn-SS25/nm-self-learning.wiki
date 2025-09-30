@@ -47,6 +47,7 @@ The main goal of this project is to provide analytics to students and course cre
 - **Decision Log (by Roles)**  
   [View Decision Log](./Project-Roles-and-Decision-Log)
 
+
 ---
 
 This page serves as the central hub for accessing all artifacts, documentation, and management tools of the project.
