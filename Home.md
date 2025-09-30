@@ -1,54 +1,52 @@
-Welcome to the nm-self-learning wiki!
+# Self-Learning Platform – Project Artifacts
 
-# Project Roles and Decision Log
-
-This Wiki serves as the official record for team role responsibilities and all key decisions made throughout the project, organized by role.
+This page collects all key artifacts, tools, and references for the nm-self-learning project in one place for quick access.
 
 ---
 
-## Team Role Assignments
+## Project Goal
 
-| Role                 | Main Contact Person | Second Contact Person |
-| -------------------- | ------------------- | --------------------- |
-| Requirements         | Jay                 | Marie                 |
-| Architecture         | Erik                | Jay                   |
-| Infrastructure       | Erik                | Jay                   |
-| Quality Assurance    | Anush               | Marie                 |
-| Project Management   | Marie               | Anush                 |
+The main goal of this project is to provide analytics to students and course creators, enabling them to make better use of insights and trends from learning activities.  
+- For students, the dashboards help track study patterns, progress, and time allocation.  
+- For creators, the dashboards highlight course engagement, completion rates, and learner behavior.  
 
 ---
 
-## Role-Based Decision Logs
+## Dashboard Designs
 
-### 1. Requirements
-*(Decisions related to features, user flows, and scope will be documented here)*
+- **Student Dashboard (Figma)**  
+  [View Design](https://www.figma.com/design/U1GJQeQmbp3AcmOMozhqGE/Student-Dashboard?node-id=0-1&p=f&t=eRXB8hcNknkesBrr-0)
 
-* **Decision 2025-09-16:** [Example: Decided to prioritize the heatmap visualization over the achievements widget for the first sprint.]
+- **Course Creator Dashboard (Figma)**  
+  [View Design](https://www.figma.com/design/oenFfYCgXZjbozNfgoqY63/Course-Creator-Dashboard?node-id=107-9&p=f&t=HU1eg1ldYDyjiGof-0)
 
----
-
-### 2. Architecture
-*(Decisions related to the technology stack, data structure, and component design will be documented here)*
-
-* **Decision [Date]:** [Enter decision here...]
+- **Project Documentation & Meetings (Figma Board)**  
+  [View Board](https://www.figma.com/board/wm4MEQTmqaMmUcKDLn8Gzo/General?node-id=82-1093&t=L3a5lZV33ILyCrY7-0)
 
 ---
 
-### 3. Infrastructure
-*(Decisions related to the development environment, branching strategy, and deployment will be documented here)*
+## Development Repository
 
-* **Decision [Date]:** [Enter decision here...]
-
----
-
-### 4. Quality Assurance
-*(Decisions related to testing strategies, tools, and bug tracking will be documented here)*
-
-* **Decision [Date]:** [Enter decision here...]
+- **GitHub Repository**  
+  [Access Repo](https://github.com/SEP-SelfLearn-SS25/nm-self-learning)
 
 ---
 
-### 5. Project Management
-*(Decisions related to sprint planning, task prioritization, and meeting schedules will be documented here)*
+## Project Management
 
-* **Decision [Date]:** [Enter decision here...]
+- **Jira Board (SCRUM)**  
+  [Access Jira](https://sep-selflearn.atlassian.net/jira/software/projects/SCRUM/boards/1)
+
+---
+
+## Project Documentation
+
+- **Requirements Specification**  
+  [View Requirements](./Requirements-Specification)
+
+- **Decision Log (by Roles)**  
+  [View Decision Log](./Project-Roles-and-Decision-Log)
+
+---
+
+This page serves as the central hub for accessing all artifacts, documentation, and management tools of the project.
