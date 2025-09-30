@@ -46,4 +46,4 @@ Decisions are organized by role for clarity and traceability.
 
 ## Notes
 - This log will be **continuously updated** as new decisions are made.  
-- Each decision entry should include the **date**, the **decision summary**, and the **rationale** behind it.  
+
