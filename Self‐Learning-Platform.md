@@ -83,9 +83,6 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 - **Decision Log (by Roles)**  
   [View Decision Log](./Project-Roles-and-Decision-Log)
 
-- **Architecture**  
-  [View Architecture](./Architecture)
-
 - **Infrastructure**  
   [View Infrastructure](./Infrastructure)
 
