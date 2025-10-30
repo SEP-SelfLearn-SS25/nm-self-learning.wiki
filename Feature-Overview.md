@@ -92,11 +92,6 @@ The dashboard aggregates and visualizes course-related metrics through several c
 All visualizations use a consistent color palette and responsive layout to match the student dashboard’s interface.
 
 ### Implementation
-The feature was built as independent **React components** under  
-`libs/feature/analysis/src/lib/components/`.  
-Each component was designed to retrieve and render data dynamically from the backend.  
-Initially, multiple visualization approaches were considered; ultimately, **Chart.js** was selected for its flexibility and alignment with the existing Student Dashboard components.  
-
 Data is fetched via **tRPC endpoints** such as  
 `getAuthorMetric_CourseEnrollments`, `getAuthorMetric_CourseCompletionRates`, and `getAuthorMetric_AveragePerformance`.  
 The backend processes these queries through **Prisma** on the **PostgreSQL** database, where learner activity is aggregated per course and stored as structured metrics.  
