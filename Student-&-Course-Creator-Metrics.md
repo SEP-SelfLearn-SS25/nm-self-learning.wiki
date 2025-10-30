@@ -1,4 +1,4 @@
-#Metrics Overview
+# Metrics Overview
 
 This page documents all available **metrics and data views** in the system.  
 Each metric represents a pre-aggregated dataset that can be used for dashboards, reports, and analytics.
