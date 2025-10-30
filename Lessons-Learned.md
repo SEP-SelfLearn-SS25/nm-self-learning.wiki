@@ -1,5 +1,3 @@
-# Lessons Learned
-
 ## Overview
 During the development of the **Student Analytics** and **Study Time HeatMaps** features for the SelfLearn platform at the University of Hildesheim, we gained extensive insights into both technical and organizational aspects of collaborative software development.  
 
