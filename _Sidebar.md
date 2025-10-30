@@ -5,11 +5,11 @@
 [Lessons Learned](Lessons-Learned)
 
 ## Core Documentation
+[Project Roles and Decision Log](Project-Roles-and-Decision-Log)
 [Requirements Specification](Requirements-Specification)  
 [Architecture](Architecture)  
 [Infrastructure](Infrastructure)  
 [Quality Assurance](Quality-Assurance)  
-[Project Roles and Decision Log](Project-Roles-and-Decision-Log)
 
 ## Data & Analytics
 [Feature Overview](Feature-Overview)  
