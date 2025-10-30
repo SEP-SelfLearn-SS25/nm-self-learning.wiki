@@ -75,7 +75,7 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 ## Project Documentation
 
 - **Lessons Learned**  
-  [View Requirements](./Lessons-Learned)
+  [View Lessons Learned](./Lessons-Learned)
 
 - **Requirements Specification**  
   [View Requirements](./Requirements)
