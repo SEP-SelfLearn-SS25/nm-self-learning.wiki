@@ -1,6 +1,6 @@
 # Requirements Specification
 
-This document specifies the detailed functional, non-functional, and design requirements for the project. 
+This document specifies the detailed **functional**, **non-functional**, and **design requirements** for the **SelfLearn Analytics Dashboard** project.
 
 ---
 
@@ -10,134 +10,125 @@ This document specifies the detailed functional, non-functional, and design requ
 All requirements assume that learning-related data (timestamps, task results, enrollment progress, etc.) are accessible through the SelfLearn backend.
 
 ### 1.2 Backend Dependency
-The implementation of data visualizations depends on the **existing data schema and API endpoints**.  
-Designs may be adjusted if data availability changes.
+The implementation of data visualizations depends on the existing **data schema and API endpoints**.  
+Designs may need to be adjusted if the required data is not available.
 
 ---
 
-## 2. Actors and Roles
+## 2. Functional Requirements
 
-| Role | Description | Permissions |
-|------|--------------|--------------|
-| **Student (USER)** | Can view their learning analytics, time allocation, progress, and feedback. | Access to `/learning-analytics` (Student Dashboard) and `/learning-analytics/heatmap` (Detailed Heatmap). |
-| **Course Creator (ADMIN/CREATOR)** | Can view aggregated data across all managed courses. | Access to `/learning-analytics` (Course Creator Dashboard). |
+This section defines all functional requirements of the SelfLearn Analytics Dashboard.  
+Each requirement follows the MoSCoW prioritization model:
 
----
-
-## 3. Navigation & URLs
-
-- Common access point:  
-  `/learning-analytics`
-
-- Role-based routing:
-  - **Student** → Student Dashboard  
-  - **Creator** → Course Creator Dashboard  
-
-- The **Heatmap widget** redirects to:
-  - `/learning-analytics/heatmap` → Detailed Heatmap Page (Student only)
+- **MUST:** Mandatory requirement; the project fails without it.  
+- **SHOULD:** High-priority feature that should be included.  
+- **MAY:** Optional or nice-to-have feature.
 
 ---
 
-## 4. Functional Requirements
-
-### 4.1 General Functional Requirements
+### 2.1 General Functional Requirements
 
 | ID | Requirement | Priority | Explanation |
 |----|--------------|-----------|-------------|
-| REQ-G-001 | Provide a “Learning Analytics” button in the user’s profile navigation menu. | MUST | Main entry point to the analytics feature. |
-| REQ-G-002 | The analytics button must redirect based on role (Student → Student Dashboard, Creator → Creator Dashboard). | MUST | Ensures correct user flow. |
+| REQ-G-001 | The system must provide a “Learning Analytics” button within the user’s profile navigation menu. | MUST | Primary entry point for the analytics feature. |
+| REQ-G-002 | The “Learning Analytics” button must be role-based: if the user is a Student, redirect to the Student Dashboard; if a Course Creator, redirect to the Creator Dashboard. | MUST | Ensures correct navigation flow based on role. |
 
 ---
 
-### 4.2 Student Analytics Dashboard
+### 2.2 Student Analytics Dashboard
 
-The Student Dashboard provides individual learning insights and visual feedback on study habits.
+The system shall provide a dedicated dashboard for users with the **Student** role.
 
-#### Functional Requirements
-
-| ID | Requirement Description | Priority |
-|----|--------------------------|----------|
-| REQ-S-001 | Display a personalized greeting using the student’s name. | MUST |
-| REQ-S-002–008 | Provide a **My Learning Path** widget showing each enrolled subject, progress bars, completion percentage, text summary, and navigation arrows. Include a “Continue Learning” button linking back to the course. | MUST |
-| REQ-S-010–023 | Implement a **Study Time Heatmap** widget that displays study activity for multiple time periods (daily, weekly, monthly, yearly). It must include dropdown filters for “Time Spent”, “Tasks Completed”, and “Correct Answers”. All blocks are color-coded, include a legend, and allow hover tooltips. A detailed modal view shows hourly or daily breakdowns with navigation arrows and an “X” close icon. | MUST |
-| REQ-S-024–027 | Add a **Personalized Feedback** widget providing automated feedback based on user performance. Include a “Show More” button that opens a modal with additional insights. | SHOULD |
-| REQ-S-028–034 | Include a **Time Allocation Pie Chart** widget showing the distribution of total learning time across courses, with tooltips, legends, and total hours displayed below. | MUST |
-
-#### Acceptance Criteria (Pending)
-| ID | Scenario | Expected Result |
-|----|-----------|----------------|
-| SD-AC1 | Student logs in and accesses the main dashboard. | All main widgets (My Learning Path, Study Heatmap, Recommendations, Time Allocation) are visible. |
-| SD-AC2 | Student clicks the Heatmap widget. | Redirects to `/learning-analytics/heatmap`. |
-| SD-AC3 | Student applies filter in Detailed Heatmap. | Visualization updates accordingly. |
+| ID | Requirement | Priority | Explanation |
+|----|--------------|-----------|-------------|
+| REQ-S-001 | Display a page header that greets the user by their dynamic username. | MUST | Personalizes the dashboard. |
+| REQ-S-002 | Display a subject progress tracking widget. | MUST | Tracks subject-specific progress. |
+| REQ-S-003 | Show the title of one enrolled subject at a time. | MUST | Indicates which subject’s data is visible. |
+| REQ-S-004 | Display a visual progress bar for each subject. | MUST | Provides visual representation of completion. |
+| REQ-S-005 | Display a completion percentage. | MUST | Quantifies progress visually represented by the bar. |
+| REQ-S-006 | Display a text summary of course completion. | MUST | Provides a written summary of progress. |
+| REQ-S-007 | Include navigation arrows (left/right) to switch between subjects. | MUST | Allows browsing between enrolled subjects. |
+| REQ-S-008 | Display a “Continue Learning” button. | MUST | Encourages ongoing study engagement. |
+| REQ-S-009 | The “Continue Learning” button should redirect to the main course page of the currently selected subject. | SHOULD | Enables seamless navigation back to learning content. |
+| REQ-S-010 | Display a learning activity **Heatmap** widget. | MUST | Visualizes study activity patterns. |
+| REQ-S-011 | The Heatmap must include a dropdown menu for metric selection. | MUST | Allows the user to choose which metric to visualize. |
+| REQ-S-012 | The dropdown must include options for “Time”, “Completed Tasks”, and “Correct Tasks”. | MUST | Defines core metrics for visualization. |
+| REQ-S-013 | Display summary views for daily, weekly, monthly, and yearly activity. | MUST | Provides multiple time perspectives. |
+| REQ-S-014 | Color-code all heatmap blocks according to selected metrics. | MUST | Uses color intensity to represent activity. |
+| REQ-S-015 | Include a legend explaining color intensity. | MUST | Ensures comprehensibility of color mapping. |
+| REQ-S-016 | Provide a link to open a detailed heatmap view. | MUST | Allows deeper exploration of activity data. |
+| REQ-S-017 | Open the detailed heatmap in a modal pop-up. | MUST | Follows UX design guidelines. |
+| REQ-S-018 | (Optional) Display tooltips on hover with specific data. | MAY | Adds detail-on-demand interaction. |
+| REQ-S-019 | The detailed modal must also include the metric dropdown. | MUST | Enables metric switching inside the modal. |
+| REQ-S-020 | The detailed modal must support granular views (hourly, daily, weekly, monthly). | MUST | Provides detailed breakdowns of user activity. |
+| REQ-S-021 | (Optional) Display tooltips in detailed modal as well. | MAY | Keeps consistency with general Heatmap behavior. |
+| REQ-S-022 | Include navigation arrows in the detailed view to move through past data (e.g., previous days/weeks). | SHOULD | Enables comparison with historical data. |
+| REQ-S-023 | Include an “X” icon in the top-right corner of the modal to close it. | MUST | Complies with modal design rules. |
+| REQ-S-024 | Display a personalized feedback widget. | MUST | Provides tailored, data-driven insights to students. |
+| REQ-S-025 | Display a summary list of feedback items. | SHOULD | Keeps layout clean and scannable. |
+| REQ-S-026 | Include a “Show More” mechanism to access additional feedback. | SHOULD | Allows viewing complete feedback if desired. |
+| REQ-S-027 | The “Show More” modal must have an “X” icon for closing. | MUST | Complies with UI/UX modal rules. |
+| REQ-S-028 | Display a **Time Allocation** widget. | MUST | Shows how study time is distributed. |
+| REQ-S-029 | Use a **Pie Chart** for time allocation visualization. | MUST | Chosen chart type for clarity. |
+| REQ-S-030 | Each pie slice must represent time spent per subject with unique colors. | MUST | Ensures visual distinction and understanding. |
+| REQ-S-031 | Include a color legend for subject-color mapping. | MUST | Makes the chart readable. |
+| REQ-S-032 | Each slice must include a tooltip on hover. | MUST | Provides details on demand. |
+| REQ-S-033 | Tooltips must display subject name and percentage. | MUST | Improves interpretability. |
+| REQ-S-034 | Display “Total Learning Time” in hours and minutes. | MUST | Summarizes total activity in a clear format. |
 
 ---
 
-### 4.3 Course Creator Analytics Dashboard
+### 2.3 Course Creator Analytics Dashboard
 
-The Course Creator Dashboard provides aggregated course insights and completion metrics.
+The system shall provide a dedicated dashboard for users with the **Course Creator** role.
 
-| ID | Requirement Description | Priority |
-|----|--------------------------|----------|
-| REQ-C-001 | Display a personalized greeting using the creator’s name. | MUST |
-| REQ-C-002–004 | Provide a **Completion Rate by Subject** component with a bar chart for each subject and navigation arrows to switch between subjects. | MUST |
-| REQ-C-005–006 | Include an **Average Completion Rate by Courses** component showing completion percentages across all courses. | MUST |
-| REQ-C-007–010 | Add **Analysis** and **Overview** components that display engagement metrics, average lesson completion, and overall performance summaries. | MUST |
-
-#### Acceptance Criteria (Pending)
-| ID | Scenario | Expected Result |
-|----|-----------|----------------|
-| CC-AC1 | Course Creator logs in and accesses their dashboard. | All main widgets are displayed. |
-| CC-AC2 | A course has fewer than 5 enrolled students. | Average Completion Rate is hidden for that course. |
+| ID | Requirement | Priority | Explanation |
+|----|--------------|-----------|-------------|
+| REQ-C-001 | Display a personalized greeting using the creator’s username. | MUST | Personalizes the dashboard. |
+| REQ-C-002 | Display a **Completion Rate by Subject** widget. | MUST | Shows average completion per subject. |
+| REQ-C-003 | The “Completion Rate by Subject” widget must display a bar graph showing completion percentages. | MUST | Provides visual comparison. |
+| REQ-C-004 | Include navigation arrows to switch between subjects. | MUST | Enables browsing of subject data. |
+| REQ-C-005 | Display an **Average Completion Rate by Courses** widget. | MUST | Shows overall course performance. |
+| REQ-C-006 | Use bar charts to represent average completion for each course. | MUST | Provides clear at-a-glance data. |
+| REQ-C-007 | Display an **Analysis** widget showing calculated metrics (e.g., average lesson completion). | MUST | Highlights key engagement statistics. |
+| REQ-C-008 | The Analysis widget must include multiple key metrics. | MUST | Offers deeper insight into course performance. |
+| REQ-C-009 | Display an **Overview** widget summarizing overall content performance. | MUST | Provides a general snapshot. |
+| REQ-C-010 | The Overview widget must show a high-level metric summarizing total performance. | MUST | Acts as a key performance indicator for creators. |
 
 ---
 
-## 5. Non-Functional Requirements (NFRs)
+## 3. Non-Functional Requirements (NFRs)
 
 | ID | Category | Requirement Description | Priority |
 |----|-----------|--------------------------|-----------|
-| NFR-001 | Internationalization (i18n) | All text must use i18next and exist in `student-analytics.json` for EN/DE. | SHOULD |
-| NFR-002 | Traceability | Each requirement must link to a Jira task and test case. | MUST |
-| NFR-003 | Code Quality | Code must be linted, reviewed, and free of merge conflicts before merging. | MUST |
-| NFR-004 | Testing | All new features must include Jest or Cypress tests. | MUST |
-| NFR-005 | Performance | Dashboards should load within 5 seconds; loading skeletons or spinners must be shown while fetching data. | SHOULD |
-| NFR-006 | Reusability | Use existing shared libraries (e.g., `date-fns`) where possible. | MUST |
-| NFR-007 | Usability | Dashboards must be responsive and accessible. Charts must include legends, tooltips, and screen-reader labels. | MUST |
-| NFR-008 | Security | Users can only access their own data; creators see data for their courses only. | MUST |
-| NFR-009 | Scalability | System should handle increased data and users without performance degradation. | SHOULD |
+| NFR-001 | Internationalization (i18n) | All user-facing text should use **i18next** with entries in `student-analytics.json` for English and German. | SHOULD |
+| NFR-002 | Traceability | All requirements must be traceable to project management tasks (e.g., Jira tickets) and test cases. | MUST |
+| NFR-003 | Code Quality | All code must be linted, reviewed, and free of merge conflicts before merging. | MUST |
+| NFR-004 | Testing | All new features must include corresponding tests (Jest/Cypress) to ensure functionality and prevent regressions. | MUST |
+| NFR-005 | Performance | Dashboard data should load quickly; loading skeletons or spinners must appear while fetching data. | SHOULD |
+| NFR-006 | Reusability | Use existing libraries (e.g., `date-fns`) instead of creating redundant functionality. | MUST |
 
 ---
 
-## 6. User Interface & Design Requirements
+## 4. User Interface & Design Requirements
 
-### 6.1 UI/UX Guidelines
-All components must follow the official **UI-UX-Design-Guidelines.pdf**.
+### 4.1 UI/UX Guidelines
+All components must adhere to the official **UI-UX-Design-Guidelines.pdf**.  
 
 **Key rules:**
-- Primary buttons → `emerald-500`  
-- Destructive actions → `TrashIcon` or `XMarkIcon`  
-- Modals → Closed only via top-right “X”, no footer “Close” button  
-- Icons → From `heroicons/react/24/solid` or `outline`  
-- Layout → Follow official spacing, typography, and color standards  
-- All dashboards must match the **Figma high-fidelity prototypes** created for this project.
+- **Primary Buttons:** Use `emerald-500`  
+- **Destructive Buttons:** Use `TrashIcon` or `XMarkIcon`  
+- **Modals:** Must not include a footer "Close" button; only closable via an `XMarkIcon` in the top-right corner  
+- **Icons:** Must come from `heroicons/react/24/solid` or `outline` libraries  
 
-### 6.2 Design Artifacts
-- All Figma prototypes are available on the GitHub Wiki under `/Design-Prototypes`.  
-- Each widget design (Heatmap, Pie Chart, Feedback, etc.) has a dedicated Figma frame serving as the “source of truth”.
-
----
-
-## 7. Risks and Open Issues
-
-| ID | Risk | Impact | Mitigation |
-|----|------|---------|-------------|
-| R1 | Missing or incomplete backend endpoints. | High | Align early with backend team; create mock data for testing. |
-| R2 | Testing pending for acceptance criteria. | Medium | Add automated tests as soon as data endpoints are finalized. |
-| R3 | Possible UI inconsistencies across roles. | Medium | Regular design reviews and UI testing. |
-| R4 | Performance under large datasets unknown. | Medium | Include synthetic load testing during QA phase. |
+### 4.2 High-Fidelity Prototypes (Figma)
+High-fidelity designs in **Figma** serve as the official visual prototype and the *source of truth* for all UI elements.  
+All implementation must strictly follow these designs.  
+Design artifacts are available on the project’s GitHub Wiki.
 
 ---
 
-## 8. Traceability and Documentation
+## 5. Traceability and Documentation
 Each requirement in this document is traceable to:
 - **Jira Ticket IDs** for task management  
 - **GitHub Wiki Pages** for feature documentation  
