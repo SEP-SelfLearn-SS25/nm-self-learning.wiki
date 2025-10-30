@@ -80,7 +80,23 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 - **Decision Log (by Roles)**  
   [View Decision Log](./Project-Roles-and-Decision-Log)
 
+- **Architecture**  
+  [View Architecture](./Architecture)
 
+- **Infrastructure**  
+  [View Infrastructure](./Infrastructure)
+
+- **Quality Assurance**  
+  [View Quality Assurance](./Quality-Assurance)
+
+- **Feature Overview**  
+  [View Feature Overview](./Feature-Overview)
+
+- **Data Governance**  
+  [View Data Governance](./Data-Governance)
+
+- **Student & Course Creator Metrics**  
+  [View Student & Course Creator Metrics](./Student-&-Course-Creator-Metrics)
 ---
 
 This page serves as the central hub for accessing all artifacts, documentation, and management tools of the project.
