@@ -97,6 +97,3 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 
 - **Student & Course Creator Metrics**  
   [View Student & Course Creator Metrics](./Student-&-Course-Creator-Metrics)
----
-
-This page serves as the central hub for accessing all artifacts, documentation, and management tools of the project.
