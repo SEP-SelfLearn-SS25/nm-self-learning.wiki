@@ -1,5 +1,3 @@
-# Requirements Specification
-
 This document specifies the detailed **functional**, **non-functional**, and **design requirements** for the **SelfLearn Analytics Dashboard** project.
 
 ---
