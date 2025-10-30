@@ -102,9 +102,6 @@ Data is fetched via **tRPC endpoints** such as
 The backend processes these queries through **Prisma** on the **PostgreSQL** database, where learner activity is aggregated per course and stored as structured metrics.  
 A normalization function ensures that course-related statistics remain consistent across time zones and data sources.
 
-During development, an **Architecture Decision Record (ADR)** was created to document the selection of visualization types (bar and line charts) and their mapping logic.  
-This ADR ensures future maintainability and clear reasoning behind the adopted architecture.
-
 ### Technology Stack
 React • Chart.js • tRPC • PostgreSQL  
 
