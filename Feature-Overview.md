@@ -104,8 +104,7 @@ Each endpoint aggregates data by `authorUsername` and joins course- and lesson-l
 The frontend consumes this data through `trpc.analytics.teacherMetrics.useQuery()` hooks, normalizes missing values, and renders the charts.  
 To ensure accurate comparison, the same normalization logic as in the Student Dashboard is applied to maintain consistent formatting and rounding of percentages.
 
-All visualizations were implemented using **Chart.js**, chosen for its compatibility with the existing analytics framework and its flexibility for both bar and line chart visualizations.  
-This decision and the approach to reuse the Student Dashboard charting logic were documented in an **Architecture Decision Record (ADR)** to ensure maintainability.
+All visualizations were implemented using **Chart.js**, chosen for its compatibility with the existing analytics framework and its flexibility for both bar and line chart visualizations. 
 
 ### Technology Stack
 React • Chart.js • tRPC • PostgreSQL  
