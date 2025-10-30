@@ -75,7 +75,7 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 ## Project Documentation
 
 - **Requirements Specification**  
-  [View Requirements](./Requirements-Specification)
+  [View Requirements](./Requirements)
 
 - **Decision Log (by Roles)**  
   [View Decision Log](./Project-Roles-and-Decision-Log)
