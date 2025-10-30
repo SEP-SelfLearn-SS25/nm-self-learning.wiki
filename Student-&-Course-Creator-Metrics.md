@@ -1,18 +1,18 @@
-# 📊 Metrics Overview
+#Metrics Overview
 
 This page documents all available **metrics and data views** in the system.  
 Each metric represents a pre-aggregated dataset that can be used for dashboards, reports, and analytics.
 
 The metrics are organized by **persona**:
 
-- 🧑‍🎓 **Student** — focuses on learning activity, engagement, and quiz performance.
+- **Student** — focuses on learning activity, engagement, and quiz performance.
     
-- 🧑‍🏫 **Course Creator** — focuses on course completion rates and author performance.
+- **Course Creator** — focuses on course completion rates and author performance.
     
 
 ---
 
-## 🧑‍🎓 Student Metrics
+## Student Metrics
 
 These metrics describe how students interact with learning content — including time spent, quiz performance, and progress across courses and subjects.
 
@@ -207,9 +207,9 @@ Analyzes author performance by subject area to highlight expertise and course ef
 
 ---
 
-## 🧾 Summary
+## Summary
 
 |Persona|Metrics|Focus|
 |---|---|---|
-|🧑‍🎓 **Student**|TotalLearningTime, DailyLearningTime, DailyLearningTimeByCourse, TotalLearningTimeByCourse, LearningStreak, DailyQuizStats, CoursesCompletedBySubject|Engagement, learning time, quiz performance|
-|🧑‍🏫 **Course Creator**|AverageCourseCompletionRate, AverageLessonCompletionRate, AverageLessonCompletionRateByCourse|Course quality, completion rates, author effectiveness|
+|**Student**|TotalLearningTime, DailyLearningTime, DailyLearningTimeByCourse, TotalLearningTimeByCourse, LearningStreak, DailyQuizStats, CoursesCompletedBySubject|Engagement, learning time, quiz performance|
+|**Course Creator**|AverageCourseCompletionRate, AverageLessonCompletionRate, AverageLessonCompletionRateByCourse|Course quality, completion rates, author effectiveness|
