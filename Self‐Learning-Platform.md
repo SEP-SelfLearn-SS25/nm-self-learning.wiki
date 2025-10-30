@@ -4,9 +4,9 @@ This page collects all key artifacts, tools, and references for the **nm-self-le
 
 ## Project Overview
 The **SelfLearn Analytics Dashboard** is an extension of the existing SelfLearn platform at the University of Hildesheim.  
-It enhances both the **learning** and **teaching** experience through data-driven insights and interactive visualizations.  
+It enhances both the learning and teaching experience through data-driven insights and interactive visualizations.  
 
-By providing dashboards tailored to **Students** and **Course Creators**, the system makes learning behavior transparent, supports self-reflection, and enables data-informed teaching.
+By providing dashboards tailored to Students and Course Creators, the system makes learning behavior transparent, supports self-reflection, and enables data-informed teaching.
 
 ---
 
