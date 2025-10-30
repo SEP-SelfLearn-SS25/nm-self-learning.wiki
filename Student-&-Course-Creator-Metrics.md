@@ -212,4 +212,4 @@ Analyzes author performance by subject area to highlight expertise and course ef
 |Persona|Metrics|Focus|
 |---|---|---|
 |🧑‍🎓 **Student**|TotalLearningTime, DailyLearningTime, DailyLearningTimeByCourse, TotalLearningTimeByCourse, LearningStreak, DailyQuizStats, CoursesCompletedBySubject|Engagement, learning time, quiz performance|
-|🧑‍🏫 **Course Creator**|AverageCompletionRateByAuthorByCourse, AverageCompletionRateByAuthor, AverageCompletionRateByAuthorBySubject|Course quality, completion rates, author effectiveness|
+|🧑‍🏫 **Course Creator**|AverageCourseCompletionRate, AverageLessonCompletionRate, AverageLessonCompletionRateByCourse|Course quality, completion rates, author effectiveness|
