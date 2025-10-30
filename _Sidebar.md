@@ -1,7 +1,7 @@
 # Navigation
 
 ## Project Overview
-[Home](Self‐Learning-Platform)  
+[Home](Home)  
 [Lessons Learned](Lessons-Learned)
 
 ## Core Documentation
