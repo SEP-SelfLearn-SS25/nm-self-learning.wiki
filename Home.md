@@ -1,4 +1,4 @@
-This page collects all key artifacts, tools, and references for the **SelfLearning Analytics** project in one place for quick access.
+This page collects all key artifacts, tools, and references for the **SelfLearn Analytics** project in one place for quick access.
 
 ---
 
