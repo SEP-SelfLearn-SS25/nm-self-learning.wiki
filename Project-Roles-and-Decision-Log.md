@@ -1,5 +1,3 @@
-# Project Roles and Decision Log
-
 This page documents team role responsibilities and all key decisions made throughout the project.  
 Decisions are organized by role for clarity and traceability.
 
