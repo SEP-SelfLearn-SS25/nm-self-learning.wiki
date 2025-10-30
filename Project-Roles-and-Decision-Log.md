@@ -20,30 +20,96 @@ Decisions are organized by role for clarity and traceability.
 ## Role-Based Decision Logs
 
 ### 1. Requirements
-- **Decision [Date]**: To be added.  
+
+The Requirements role focused on identifying, structuring, and documenting stakeholder needs for the SelfLearn Analytics extension.  
+The main objective was to ensure that both students and course creators could visualize and analyze learning activities in a meaningful and user-friendly way.  
+Early in the project, the team decided to emphasize **data transparency and interactivity** as central design principles, forming the foundation for all subsequent architectural and implementation choices.  
+
+All requirements were managed and refined within **Jira**, ensuring full traceability across project management, architecture, and testing tasks.  
+Each requirement was linked to corresponding development tickets and implementation components, allowing the team to maintain consistency between user expectations and technical realization.  
+Team discussions were held weekly via **Discord**, complemented by daily coordination through **WhatsApp**, ensuring rapid feedback cycles and quick clarification of evolving needs.  
+
+To make stakeholder expectations tangible, the Requirements team created **paper prototypes and Figma wireframes** of the analytics dashboard and its key components, such as the Study HeatMaps and Personalized Feedback sections.  
+These visualizations helped the development team understand the intended interaction flow and served as a bridge between conceptual requirements and final UI implementation.  
 
 ---
 
 ### 2. Architecture
-- **Decision [Date]**: To be added.  
+
+The Architecture role focused on designing a scalable, maintainable, and technically consistent solution within the existing **SelfLearn monorepo**.  
+Since the platform already used an Nx-based structure, all new components were integrated into this environment to ensure long-term maintainability.  
+The team decided to implement the analytics features—such as the Study HeatMaps, Personalized Feedback, and Time Allocation views—using **React**, **Chart.js**, and **tRPC**, ensuring consistency with the platform’s frontend and backend technologies.  
+
+During early development, several visualization libraries were evaluated.  
+Initially, the *Chart.HeatMap* plugin was chosen, but it was later discovered that this library was **incompatible with Chart.js v4**.  
+The team therefore decided to migrate to the actively maintained **chartjs-chart-matrix** plugin, which offered stable support and ensured long-term compatibility.  
+This decision was formally documented in an **Architecture Decision Record (ADR)** to provide technical traceability and justification.  
+
+Another architectural challenge arose with the handling of timestamps from the PostgreSQL database, which were stored without time zone information.  
+This caused browsers to automatically convert timestamps to local times, resulting in incorrect displays in the frontend.  
+To resolve this issue, a **time normalization logic** was implemented, ensuring consistent visualization across different time zones and devices.  
+
+The architecture also followed modular design principles: all analytics components were built as independent, reusable React modules located in  
+`libs/feature/analysis/src/lib/components`.  
+This ensured clear data flow between the frontend and backend via **tRPC APIs**, improved scalability, and simplified testing and maintenance.  
 
 ---
 
 ### 3. Infrastructure
-- **Decision [Date]**: To be added.  
+
+The Infrastructure role was responsible for setting up and maintaining the technical environment that supported the development process.  
+Since the project extended an existing platform, all work was carried out within the **official GitHub organization** and **Nx monorepo**.  
+To provide a consistent and reliable setup, the team used **Docker** and **VS Code Remote Containers**, ensuring identical development environments for all contributors.  
+
+A critical infrastructure decision was to use **Prisma** as the ORM for database access and **tRPC** for communication between frontend and backend.  
+This combination allowed efficient retrieval and processing of aggregated learning data from the PostgreSQL database.  
+Endpoints such as `getStudentMetric_HourlyLearningTime`, `getStudentMetric_DailyLearningTime`, and `getStudentMetric_HourlyAverageQuizAnswers` were integrated to support the analytics views.  
+
+To ensure continuous testing and deployment, the team configured **CI/CD pipelines via GitHub Actions**.  
+These pipelines automatically executed builds and tests (using Jest and Cypress) whenever new code was pushed, preventing integration issues and improving overall reliability.  
+
+During the project’s early phase, the setup of the remote development server was delayed due to missing technical details and unclear communication.  
+After several iterations and team discussions, a stable and reproducible setup was achieved, which allowed smooth development and collaboration across all roles.  
 
 ---
 
 ### 4. Quality Assurance
-- **Decision [Date]**: To be added.  
+
+The Quality Assurance role ensured that all new analytics features met functional, technical, and usability standards.  
+The QA process combined **automated testing**, **peer reviews**, and **visual consistency checks** to maintain a high level of software quality.  
+Testing was conducted using **Jest** for unit-level validation and **Cypress** for end-to-end verification, ensuring that components such as the HeatMaps, tooltips, and interactive charts behaved as intended.  
+
+In addition to functional testing, the team defined a **color threshold system** to guarantee consistent user experience within the HeatMaps.  
+Six activity levels were implemented, following the SelfLearn design system’s color palette (based on emerald-500).  
+The dynamic color mapping provided a clear distinction between low and high activity levels, while accessibility was ensured by automatically adjusting font colors depending on background contrast.  
+
+Peer reviews were conducted for every pull request within GitHub before merging changes into the main branch.  
+This ensured that all contributions met the agreed quality standards and followed the project’s coding conventions.  
+Together, these measures established a transparent and collaborative quality culture, where early error detection and design consistency were continuously emphasized.  
 
 ---
 
 ### 5. Project Management
-- **Decision [Date]**: To be added.  
+
+The Project Management role ensured structured collaboration, transparent communication, and continuous alignment of tasks and milestones.  
+The project followed agile principles, managed primarily through **Jira**, where all tasks were organized into sprints.  
+Tickets such as *SCRUM-22 (Create Prototype of HeatMap)*, *SCRUM-39 (ADR Frontend Library Decision)*, and *SCRUM-8 (Implement Study Time HeatMap)* provided clear links between planning, architecture, and testing.  
+
+Weekly **Discord meetings** served to synchronize progress, clarify blockers, and discuss implementation details.  
+In addition, **WhatsApp** was used for day-to-day coordination, enabling quick updates and informal communication.  
+This hybrid approach allowed both structured planning and flexible problem-solving, which proved particularly valuable in remote collaboration.  
+
+Visual collaboration was also supported through **Figma boards**, which contained design prototypes, workflow diagrams, and meeting notes.  
+These boards facilitated cross-role coordination and ensured that all team members maintained a shared understanding of priorities and visual direction.  
+
+Through this combination of agile task management, clear documentation, and ongoing communication, the project management role ensured that all development activities remained transparent, traceable, and well-aligned with the project’s overall objectives.  
 
 ---
 
 ## Notes
-- This log will be **continuously updated** as new decisions are made.  
+
+This log consolidates all major decisions made by the respective roles during the SelfLearn Analytics feature development.  
+It provides a traceable overview of the reasoning, methods, and tools used throughout the project.  
+The log will be **continuously updated** as new decisions are made.  
+All individual reflections and takeaways are documented separately in the **Lessons Learned** report, as required by the project guidelines.  
 
