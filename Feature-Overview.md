@@ -6,7 +6,7 @@ Each section follows the same structure: Purpose, Design and Functionality, Impl
 
 ---
 
-## 1. Student Dashboard (Jay)
+## 1. Student Dashboard
 
 ### Purpose
 The Student Dashboard was developed to provide learners with an interactive and visual understanding of their study behavior and progress.  
@@ -42,7 +42,7 @@ React • Chart.js • tRPC • Prisma • PostgreSQL
 
 ---
 
-## 2. Study Time HeatMaps (Marie)
+## 2. Study Time HeatMaps
 
 ### Purpose
 The Study Time HeatMaps are a central feature of the Student Dashboard.  
@@ -76,7 +76,7 @@ React • Chart.js (chartjs-chart-matrix) • tRPC • Prisma • PostgreSQL
 
 ---
 
-## 3. Course Creator Dashboard (Anush)
+## 3. Course Creator Dashboard
 
 ### Purpose
 The Course Creator Dashboard supports instructors in analyzing engagement, completion rates, and learner participation within their courses.  
