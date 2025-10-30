@@ -1,3 +1,5 @@
+# Feature Overview
+
 This page provides a detailed description of all main features implemented during the SelfLearn Analytics project.  
 It is divided into four sections: the Student Dashboard, the Study Time HeatMaps, the Course Creator Dashboard, and the Data Overview page.  
 Each section follows the same structure: Purpose, Design and Functionality, Implementation, and Technology Stack.
