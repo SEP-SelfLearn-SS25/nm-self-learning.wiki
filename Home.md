@@ -1,4 +1,4 @@
-This page collects all key artifacts, tools, and references for the **nm-self-learning** project in one place for quick access.
+This page collects all key artifacts, tools, and references for the **Self Learning Plattform** project in one place for quick access.
 
 ---
 
