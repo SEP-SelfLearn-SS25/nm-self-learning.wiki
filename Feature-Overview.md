@@ -92,10 +92,20 @@ The dashboard aggregates and visualizes course-related metrics through several c
 All visualizations use a consistent color palette and responsive layout to match the student dashboard’s interface.
 
 ### Implementation
-Data is fetched via **tRPC endpoints** such as  
-`getAuthorMetric_CourseEnrollments`, `getAuthorMetric_CourseCompletionRates`, and `getAuthorMetric_AveragePerformance`.  
-The backend processes these queries through **Prisma** on the **PostgreSQL** database, where learner activity is aggregated per course and stored as structured metrics.  
-A normalization function ensures that course-related statistics remain consistent across time zones and data sources.
+Data is retrieved via the following **tRPC endpoints**, which directly access pre-aggregated metrics in the backend:
+
+- `AuthorMetric_AverageCourseCompletionRate`  
+- `AuthorMetric_AverageLessonCompletionRate`  
+- `AuthorMetric_AverageLessonCompletionRateByCourse`
+
+These metrics are calculated server-side through **Prisma** queries on the **PostgreSQL** database.  
+Each endpoint aggregates data by `authorUsername` and joins course- and lesson-level records to compute averages for completion and engagement.  
+
+The frontend consumes this data through `trpc.analytics.teacherMetrics.useQuery()` hooks, normalizes missing values, and renders the charts.  
+To ensure accurate comparison, the same normalization logic as in the Student Dashboard is applied to maintain consistent formatting and rounding of percentages.
+
+All visualizations were implemented using **Chart.js**, chosen for its compatibility with the existing analytics framework and its flexibility for both bar and line chart visualizations.  
+This decision and the approach to reuse the Student Dashboard charting logic were documented in an **Architecture Decision Record (ADR)** to ensure maintainability.
 
 ### Technology Stack
 React • Chart.js • tRPC • PostgreSQL  
