@@ -139,7 +139,7 @@ Regular retrospectives allowed us to reflect on collaboration and improve how we
 ---
 
 ## 9. Key Takeaways
-- Environment setup takes more effort than expected — plan time and document everything.  
+- Environment setup takes more effort than expected, plan time and document everything.  
 - Requirements engineering is the foundation of smooth implementation.  
 - Architectural decisions must be recorded and revisited as the project evolves.  
 - Clear data handling rules prevent subtle but serious visualization errors.  
