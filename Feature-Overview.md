@@ -92,9 +92,18 @@ The dashboard aggregates and visualizes course-related metrics through several c
 All visualizations use a consistent color palette and responsive layout to match the student dashboard’s interface.
 
 ### Implementation
-The Course Creator Dashboard was implemented with **React** and **Chart.js** (bar and line charts).  
-Data is retrieved in real time from **PostgreSQL** via **tRPC** endpoints and processed dynamically.  
-Charts update automatically as new learning data becomes available, ensuring that instructors always view current statistics.
+The feature was built as independent **React components** under  
+`libs/feature/analysis/src/lib/components/`.  
+Each component was designed to retrieve and render data dynamically from the backend.  
+Initially, multiple visualization approaches were considered; ultimately, **Chart.js** was selected for its flexibility and alignment with the existing Student Dashboard components.  
+
+Data is fetched via **tRPC endpoints** such as  
+`getAuthorMetric_CourseEnrollments`, `getAuthorMetric_CourseCompletionRates`, and `getAuthorMetric_AveragePerformance`.  
+The backend processes these queries through **Prisma** on the **PostgreSQL** database, where learner activity is aggregated per course and stored as structured metrics.  
+A normalization function ensures that course-related statistics remain consistent across time zones and data sources.
+
+During development, an **Architecture Decision Record (ADR)** was created to document the selection of visualization types (bar and line charts) and their mapping logic.  
+This ADR ensures future maintainability and clear reasoning behind the adopted architecture.
 
 ### Technology Stack
 React • Chart.js • tRPC • PostgreSQL  
