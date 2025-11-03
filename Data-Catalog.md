@@ -1,5 +1,3 @@
-# Data Catalog
-
 The Data Catalog in SelfLearn is used to document and centralize our project’s metrics and make them understandable, transparent, and searchable for the team.
 
 Unlike large enterprise systems where the concept of a data catalog is obvious from the start → in SelfLearn the need emerged as we proactively defined a set of new metrics for the project. To avoid those metrics becoming tribal knowledge later, we documented them in the catalog **from the start**.
