@@ -60,8 +60,11 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 
 ## Development Repository
 
-- **GitHub Repository**  
+- **SelfLearn GitHub Repository**  
   [Access Repo](https://github.com/SEP-SelfLearn-SS25/nm-self-learning)
+
+- **Infrastructure Devenv GitHub Repository**  
+  [Access Repo](https://github.com/SEP-SelfLearn-SS25/infrastructure-devenv)
 
 ---
 
