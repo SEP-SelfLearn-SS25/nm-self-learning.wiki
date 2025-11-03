@@ -98,5 +98,5 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 - **Student & Author (Course Creator) Metrics**  
   [View Student & Author (Course Creator) Metrics](./Student-&-Author-(Course-Creator)-Metrics)
 
-- **E2E Tests with Cypress**
+- **E2E Tests with Cypress**  
   [E2E-Tests-with-Cypress](./E2E-Tests-with-Cypress)
