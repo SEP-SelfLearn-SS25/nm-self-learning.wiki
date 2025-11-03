@@ -95,8 +95,5 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 - **Data Catalog**  
   [View Data Catalog](./Data-Catalog)
 
-- **Data Governance**  
-  [View Data Governance](./Data-Governance)
-
 - **Student & Author (Course Creator) Metrics**  
   [View Student & Author (Course Creator) Metrics](./Student-&-Author-(Course-Creator)-Metrics)
