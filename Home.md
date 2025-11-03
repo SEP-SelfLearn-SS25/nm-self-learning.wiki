@@ -92,6 +92,9 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 - **Feature Overview**  
   [View Feature Overview](./Feature-Overview)
 
+- **Data Catalog**  
+  [View Data Catalog](./Data-Catalog)
+
 - **Data Governance**  
   [View Data Governance](./Data-Governance)
 
