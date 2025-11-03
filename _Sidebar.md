@@ -13,5 +13,5 @@
 ## Data & Analytics
 [Feature Overview](Feature-Overview)  
 [Data Governance](Data-Governance)  
-[Student & Course Creator Metrics](Student-&-Course-Creator-Metrics)
+[Student & Author (Course Creator) Metrics](Student-&-Author-(Course-Creator)-Metrics)
 
