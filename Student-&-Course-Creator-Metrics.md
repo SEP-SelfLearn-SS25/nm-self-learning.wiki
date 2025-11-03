@@ -1,213 +1,316 @@
-This page documents all available **metrics and data views** in the system.  
-Each metric represents a pre-aggregated dataset that can be used for dashboards, reports, and analytics.
+# Metrics & Data Views
 
-The metrics are organized by **persona**:
+This page documents all available **metrics and data views** in the system.
 
-- **Student** — focuses on learning activity, engagement, and quiz performance.
+Metrics are organized by persona:
+
+- **Student**
     
-- **Course Creator** — focuses on course completion rates and author performance.
+- **Author** _(Author = Course Creator)_
     
+
+Each metric represents a pre-aggregated dataset that can be used for dashboards, analytics, Superset and reporting.
 
 ---
 
 ## Student Metrics
 
-These metrics describe how students interact with learning content — including time spent, quiz performance, and progress across courses and subjects.
+### Total Learning Time
 
----
+**Description**  
+Represents the total time a student has spent learning across all courses.
 
-### **TotalLearningTime**
-
-**Description:**  
-Represents the **total time** a student has spent learning across _all_ courses.
-
-|Field|Type|Description|
-|---|---|---|
-|`id`|String|Unique record ID|
-|`username`|String|Student’s username|
-|`totalTimeSeconds`|Float|Total learning time (in seconds)|
-
-**Use case:**  
-Used in dashboards and user profiles to display total learning time.
-
----
-
-### **DailyLearningTime**
-
-**Description:**  
-Tracks **how much time** a student spends learning each day.
+**Endpoint:** `getStudentMetric_LearningTime`  
+**View:** `StudentMetric_LearningTime`
 
 |Field|Type|Description|
 |---|---|---|
-|`id`|String|Unique ID|
-|`username`|String|Student’s username|
-|`day`|DateTime|Date of learning activity|
-|`totalTimeSeconds`|Float|Total learning time (seconds) for that day|
+|`userId`|String|Unique user ID|
+|`username`|String|Student username|
+|`timeSeconds`|Float|Total learning time (in seconds)|
 
-**Use case:**  
-Supports daily activity graphs and streak calculations.
+**Description:**  
+Represents the total learning time accumulated across all courses for a student.  
+Used to track overall engagement and display total learning time in dashboards and user profiles.
 
 ---
 
-### **DailyLearningTimeByCourse**
+### Daily Learning Time
 
-**Description:**  
-Tracks **daily learning time per course** per student.
+Tracks how much time a student spends learning each day.
+
+**Endpoint:** `getStudentMetric_DailyLearningTime`  
+**View:** `StudentMetric_DailyLearningTime`
 
 |Field|Type|Description|
 |---|---|---|
-|`id`|String|Unique ID|
-|`username`|String|Student’s username|
-|`courseId`|String|Course ID|
-|`courseTitle`|String (optional)|Course title|
-|`day`|DateTime|Date of activity|
-|`totalTimeSeconds`|Float|Learning time for that course (seconds)|
+|`userId`|String|Unique user ID|
+|`username`|String|Student username|
+|`day`|DateTime|Date|
+|`timeSeconds`|Float|Learning time that day (seconds)|
 
-**Use case:**  
-Used for detailed course-level activity dashboards and progress tracking.
+**Description:**  
+Tracks how much time a student spends learning each day.  
+Supports daily activity graphs, streak calculations, and monitoring of learning consistency.
 
 ---
 
-### **TotalLearningTimeByCourse**
+### Learning Time by Hour
 
-**Description:**  
-Shows **total learning time per course per student**, aggregated over all time.
+Tracks how much time a student spends learning each individual hour.
+
+**Endpoint:** `getStudentMetric_HourlyLearningTime`  
+**View:** `StudentMetric_HourlyLearningTime`
 
 |Field|Type|Description|
 |---|---|---|
-|`id`|String|Unique ID|
-|`username`|String|Student’s username|
-|`courseId`|String|Course ID|
-|`courseTitle`|String|Course title|
-|`totalTimeSeconds`|Float|Total learning time (seconds)|
+|`userId`|String|Unique user ID|
+|`username`|String|Student username|
+|`hour`|DateTime|Hour timestamp|
+|`timeSeconds`|Float|Learning time during that hour (seconds)|
 
-**Use case:**  
-Helps identify which courses students engage with most.
+**Description:**  
+Tracks learning activity at an hourly granularity for a student.  
+Helps visualize peak learning times and hourly engagement patterns.
 
 ---
 
-### **LearningStreak**
+### Total Learning Time by Course
 
-**Description:**  
-Tracks a student’s **consecutive learning days** (streaks).
+Shows total learning time per course aggregated for a student.
+
+**Endpoint:** `getStudentMetric_LearningTimeByCourse`  
+**View:** `StudentMetric_LearningTimeByCourse`
 
 |Field|Type|Description|
 |---|---|---|
-|`id`|String|Unique ID|
-|`username`|String|Student’s username|
-|`longestStreakDays`|Int|Longest learning streak in days|
-|`currentStreakDays`|Int|Current ongoing streak in days|
-
-**Use case:**  
-Gamification and motivation via learning streaks and badges.
-
----
-
-### **DailyQuizStats**
-
-**Description:**  
-Aggregates **quiz performance per day** for each student.
-
-|Field|Type|Description|
-|---|---|---|
-|`id`|String|Unique ID|
-|`username`|String|Student’s username|
-|`day`|DateTime|Date of quiz participation|
-|`totalAnswers`|Int|Total number of questions answered|
-|`correctAnswers`|Int|Correct answers|
-|`incorrectAnswers`|Int|Incorrect answers|
-|`accuracyPercent`|Float|Accuracy percentage (0–100%)|
-
-**Use case:**  
-Used for quiz analytics, performance dashboards, and progress feedback.
-
----
-
-### **CoursesCompletedBySubject**
-
-**Description:**  
-Counts the **number of courses completed** by a student within each subject area.
-
-|Field|Type|Description|
-|---|---|---|
-|`id`|String|Unique ID|
-|`username`|String|Student’s username|
-|`subjectId`|String|Subject identifier|
-|`subject_title`|String|Subject title|
-|`total_completed_courses`|Int|Total completed courses in this subject|
-|`completed_courses`|String (optional)|List of completed course IDs or titles|
-
-**Use case:**  
-Displays progress within a subject or specialization.
-
----
-
-## 🧑‍🏫 Course Creator Metrics
-
-These metrics provide insight into **course performance**, **student engagement**, and **completion behavior** across courses and subjects.
-
----
-
-### **AverageCompletionRateByAuthorByCourse**
-
-**Description:**  
-Shows the **average course completion rate** per author _for each course_.
-
-|Field|Type|Description|
-|---|---|---|
-|`id`|String|Unique ID|
-|`authorUsername`|String|Course creator’s username|
+|`userId`|String|Unique user ID|
+|`username`|String|Student username|
 |`courseId`|String|Course ID|
 |`courseTitle`|String|Course title|
-|`totalEnrollments`|Int|Total number of enrolled students|
-|`completedEnrollments`|Int|Number of students who completed the course|
-|`completionRatePercent`|Float|Completion rate (0–100%)|
+|`timeSeconds`|Float|Total learning time (seconds)|
 
-**Use case:**  
-Identifies strong and weak courses; useful for improving course design and engagement.
+**Description:**  
+Aggregates total learning time per course for each student.  
+Useful to identify which courses receive the most attention from learners.
 
 ---
 
-### **AverageCompletionRateByAuthor**
+### Daily Learning Time by Course
 
-**Description:**  
-Shows the **average completion rate across all courses** created by an author.
+Tracks daily learning time per course for each student.
+
+**Endpoint:** `getStudentMetric_DailyLearningTimeByCourse`  
+**View:** `StudentMetric_DailyLearningTimeByCourse`
 
 |Field|Type|Description|
 |---|---|---|
-|`id`|String|Unique ID|
-|`authorUsername`|String|Course creator’s username|
-|`averageCompletionPercent`|Float|Average completion rate (0–100%) across all their courses|
+|`userId`|String|Unique user ID|
+|`username`|String|Student username|
+|`courseId`|String|Course ID|
+|`courseTitle`|String?|Optional course title|
+|`day`|DateTime|Date|
+|`timeSeconds`|Float|Learning time that day for that course (seconds)|
 
-**Use case:**  
-Overall performance metric for a creator’s portfolio.
+**Description:**  
+Tracks daily learning activity per course for students.  
+Supports course-level dashboards and daily progress monitoring.
 
 ---
 
-### **AverageCompletionRateByAuthorBySubject**
+### Courses Completed by Subject
 
-**Description:**  
-Shows **average completion rates grouped by subject** for each course creator.
+Counts the number of courses a student completed inside each subject.
+
+**Endpoint:** `getStudentMetric_CoursesCompletedBySubject`  
+**View:** `StudentMetric_CoursesCompletedBySubject`
 
 |Field|Type|Description|
 |---|---|---|
-|`id`|String|Unique ID|
-|`authorUsername`|String|Course creator’s username|
-|`subjectId`|String|Subject identifier|
+|`userId`|String|Unique user ID|
+|`username`|String|Student username|
+|`subjectId`|String|Subject ID|
 |`subjectTitle`|String|Subject title|
-|`totalCourses`|Int|Number of courses by the author in that subject|
-|`totalEnrollments`|Int (optional)|Total number of enrollments|
-|`completedEnrollments`|Int (optional)|Completed enrollments|
-|`completionRatePercent`|Float (optional)|Average completion rate (0–100%)|
+|`completedCoursesCount`|Int|How many courses completed in this subject|
+|`completedCourses`|String?|Optional list of course IDs or titles|
 
-**Use case:**  
-Analyzes author performance by subject area to highlight expertise and course effectiveness.
+**Description:**  
+Counts completed courses per subject for each student.  
+Used to measure progress within subjects and specializations.
 
 ---
 
-## Summary
+### Learning Streak
 
-|Persona|Metrics|Focus|
+Tracks current and longest learning streaks for each student.
+
+**Endpoint:** `getStudentMetric_LearningStreak`  
+**View:** `StudentMetric_LearningStreak`
+
+|Field|Type|Description|
 |---|---|---|
-|**Student**|TotalLearningTime, DailyLearningTime, DailyLearningTimeByCourse, TotalLearningTimeByCourse, LearningStreak, DailyQuizStats, CoursesCompletedBySubject|Engagement, learning time, quiz performance|
-|**Course Creator**|AverageCourseCompletionRate, AverageLessonCompletionRate, AverageLessonCompletionRateByCourse|Course quality, completion rates, author effectiveness|
+|`userId`|String|Unique user ID|
+|`username`|String|Student username|
+|`longestStreakDays`|Int|Longest streak in days|
+|`currentStreakDays`|Int|Current streak in days|
+
+**Description:**  
+Tracks the current and longest consecutive learning streaks of a student.  
+Enables gamification, motivation, and streak-based engagement reporting.
+
+---
+
+### Average Quiz Accuracy
+
+Aggregated quiz answer performance for a student.
+
+**Endpoint:** `getStudentMetric_AverageQuizAnswers`  
+**View:** `StudentMetric_AverageQuizAnswers`
+
+|Field|Type|Description|
+|---|---|---|
+|`userId`|String|Unique user ID|
+|`username`|String|Student username|
+|`courseId`|String|Course ID|
+|`courseTitle`|String|Course title|
+|`lessonId`|String|Lesson ID|
+|`lessonTitle`|String|Lesson title|
+|`wrongAnswers`|Int|Incorrect answers|
+|`correctAnswers`|Int|Correct answers|
+|`averageAccuracyRate`|Float|Accuracy % (0–100)|
+
+**Description:**  
+Aggregates quiz performance per student at the lesson level.  
+Provides insights into learning effectiveness and helps highlight areas for improvement.
+
+---
+
+### Average Quiz Accuracy by Hour
+
+Same as above but grouped hourly.
+
+**Endpoint:** `getStudentMetric_HourlyAverageQuizAnswers`  
+**View:** `StudentMetric_HourlyAverageQuizAnswers`
+
+|Field|Type|Description|
+|---|---|---|
+|`userId`|String|Unique user ID|
+|`username`|String|Student username|
+|`courseId`|String|Course ID|
+|`courseTitle`|String|Course title|
+|`lessonId`|String|Lesson ID|
+|`lessonTitle`|String|Lesson title|
+|`hour`|DateTime|Hour timestamp|
+|`wrongAnswers`|Int|Incorrect answers|
+|`correctAnswers`|Int|Correct answers|
+|`averageAccuracyRate`|Float|Accuracy % (0–100)|
+
+**Description:**  
+Aggregates quiz performance per student on an hourly basis.  
+Supports temporal analysis of quiz engagement and effectiveness patterns.
+
+---
+
+## Author Metrics (Course Creator)
+
+### Average Course Completion Rate (All Courses)
+
+**Endpoint:** `getAuthorMetric_AverageCompletionRate`  
+**View:** `AuthorMetric_AverageCompletionRate`
+
+|Field|Type|Description|
+|---|---|---|
+|`authorId`|String|Unique author ID|
+|`authorUsername`|String|Author username|
+|`averageCompletionRate`|Float|Average completion rate across all authored courses|
+
+**Description:**  
+Shows the average completion rate across all courses authored by an author.  
+Used to evaluate overall author effectiveness and portfolio performance.
+
+---
+
+### Average Completion Rate by Subject
+
+**Endpoint:** `getAuthorMetric_AverageSubjectCompletionRate`  
+**View:** `AuthorMetric_AverageSubjectCompletionRate`
+
+|Field|Type|Description|
+|---|---|---|
+|`authorId`|String|Unique author ID|
+|`authorUsername`|String|Author username|
+|`subjectId`|String|Subject ID|
+|`subjectTitle`|String|Subject|
+|`totalEnrollments`|Int?|Total enrollments|
+|`completedEnrollments`|Int?|Total completions|
+|`averageCompletionRate`|Float?|Average completion rate in subject|
+
+**Description:**  
+Shows the average course completion rate per subject for each author.  
+Helps analyze author performance by subject area and identify areas of strength or improvement.
+
+---
+
+### Average Completion Rate by Course
+
+**Endpoint:** `getAuthorMetric_AverageCourseCompletionRate`  
+**View:** `AuthorMetric_AverageCourseCompletionRate`
+
+|Field|Type|Description|
+|---|---|---|
+|`authorId`|String|Unique author ID|
+|`authorUsername`|String|Author username|
+|`courseId`|String|Course ID|
+|`courseTitle`|String|Course title|
+|`totalEnrollments`|Int|Enrollments|
+|`completedEnrollments`|Int|Completions|
+|`averageCompletionRate`|Float|Completion rate for that course|
+
+**Description:**  
+Displays average completion rate for each course authored.  
+Supports course-level analysis to improve course design and engagement.
+
+---
+
+### Average Lesson Completion Rate (Per Lesson)
+
+**Endpoint:** `getAuthorMetric_AverageLessonCompletionRate`  
+**View:** `AuthorMetric_AverageLessonCompletionRate`
+
+|Field|Type|Description|
+|---|---|---|
+|`authorId`|String|Unique author ID|
+|`authorUsername`|String|Author username|
+|`courseId`|String|Course ID|
+|`courseTitle`|String|Course title|
+|`lessonId`|String|Lesson ID|
+|`lessonTitle`|String|Lesson title|
+|`usersStarted`|Int|How many users started the lesson|
+|`usersFinished`|Int|How many users finished the lesson|
+|`averageCompletionRate`|Float|Completion % for that specific lesson|
+
+**Description:**  
+Tracks lesson-level completion rates for each author’s course.  
+Useful for detailed lesson analytics and identifying bottlenecks or drop-off points.
+
+---
+
+### Average Lesson Completion Rate by Course
+
+**Endpoint:** `getAuthorMetric_AverageLessonCompletionRateByCourse`  
+**View:** `AuthorMetric_AverageLessonCompletionRateByCourse`
+
+|Field|Type|Description|
+|---|---|---|
+|`authorId`|String|Unique author ID|
+|`authorUsername`|String|Author username|
+|`courseId`|String|Course ID|
+|`courseTitle`|String|Course title|
+|`numLessons`|Int|Number of lessons|
+|`totalLessonsStarted`|Int|Total start events across lessons|
+|`totalLessonsFinished`|Int|Total finish events across lessons|
+|`averageCourseCompletionRate`|Float|Average course completion rate based on all lessons|
+
+**Description:**  
+Aggregates lesson completion rates to compute an average course completion per author.  
+Provides a course-level summary metric to monitor overall learner engagement and course effectiveness.
