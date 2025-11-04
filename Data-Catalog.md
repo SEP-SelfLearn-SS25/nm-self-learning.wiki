@@ -60,14 +60,14 @@ Note: configuration details (DB host, credentials, connection strings) are store
 
 ## 5. Accessing the Data Catalog
 
-Example guest account (replace with real credentials as needed):
+Example guest account:
 
 | Field    | Value                     |
 | -------- | ------------------------- |
 | Username | `guest@uni-hildesheim.de` |
 | Password | `X1$7Fd!q`                |
 
-Guests can browse metadata and read metric definitions — they do not have destructive permissions.
+Guests can browse metadata and read metric definitions.
 
 The catalog can be accessed (internal/VPN) at: [http://147.172.178.48:8585](http://147.172.178.48:8585/)
 
