@@ -23,7 +23,7 @@ The Requirements role focused on identifying, structuring, and documenting stake
 The main objective was to ensure that both students and course creators could visualize and analyze learning activities in a meaningful and user-friendly way.  
 Early in the project, the team decided to emphasize data transparency and interactivity as central design principles, forming the foundation for all subsequent architectural and implementation choices.  
 
-All requirements were managed and refined within Jira, ensuring full traceability across project management, architecture, and testing tasks.  
+All requirements were managed and refined within [Jira](https://sep-selflearn.atlassian.net/jira/software/projects/SCRUM/summary), ensuring full traceability across project management, architecture, and testing tasks.  
 Each requirement was linked to corresponding development tickets and implementation components, allowing the team to maintain consistency between user expectations and technical realization.  
 Team discussions were held weekly via Discord, complemented by daily coordination through WhatsApp, ensuring rapid feedback cycles and quick clarification of evolving needs.  
 
