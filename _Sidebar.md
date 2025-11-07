@@ -15,4 +15,6 @@
 [Data Catalog](Data-Catalog)  
 [Student & Author (Course Creator) Metrics](Student-&-Author-(Course-Creator)-Metrics)  
 [E2E Tests with Cypress](E2E-Tests-with-Cypress)
+
+## Misc
 [Support after Project Submission](Support-after-Project-Submission)
