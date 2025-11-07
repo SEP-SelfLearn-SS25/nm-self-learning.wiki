@@ -59,18 +59,18 @@ Another decision concerned where to calculate KPI metrics for the dashboard: in 
 ### 3. Infrastructure
 
 The Infrastructure role was responsible for setting up and maintaining the technical environment that supported the development process.  
-Since the project extended an existing platform, all work was carried out within the official GitHub organization and Nx monorepo.  
-To provide a consistent and reliable setup, the team used Docker and VS Code Remote Containers, ensuring identical development environments for all contributors.  
+Since the project extended an existing platform, we created our own GitHub organization and forked the original SelfLearn repository to ensure independent development and full control over project updates.
 
-A critical infrastructure decision was to use Prisma as the ORM for database access and tRPC for communication between frontend and backend.  
-This combination allowed efficient retrieval and processing of aggregated learning data from the PostgreSQL database.  
-Endpoints such as `getStudentMetric_HourlyLearningTime`, `getStudentMetric_DailyLearningTime`, and `getStudentMetric_HourlyAverageQuizAnswers` were integrated to support the analytics views.  
+To provide a consistent and reliable setup, the team used Docker and VS Code Remote Containers, ensuring identical development environments for all contributors. Initially, the provided setup only worked for the [Main SelfLearn repository](https://github.com/e-Learning-by-SSE/nm-self-learning). Therefore, the team needed to update the Service Daemon on the Linux server to use the [Forked SelfLearn repository](https://github.com/SEP-SelfLearn-SS25/nm-self-learning).
 
-To ensure continuous testing and deployment, the team configured CI/CD pipelines via GitHub Actions.  
-These pipelines automatically executed builds and tests (using Jest and Cypress) whenever new code was pushed, preventing integration issues and improving overall reliability.  
+To fulfill quality assurance requirements, end-to-end tests with Cypress needed to be implemented. However, the current Cypress setup wasn’t working due to missing base libraries. Therefore, the team created a [fork](https://github.com/SEP-SelfLearn-SS25/infrastructure-devenv) of the [Base-Image repository](https://github.com/e-Learning-by-SSE/infrastructure-devenv) and included the missing libraries. To make use of these newly added base libraries, the services on the Linux server had to be updated again to use the new Base-Image.
+
+Since the new image needed to be built and uploaded to GitHub Packages, a [CI/CD pipeline](https://github.com/SEP-SelfLearn-SS25/infrastructure-devenv/blob/main/.github/workflows/publish-dev-env.yml) using GitHub Actions was implemented to automatically rebuild the [package] (https://github.com/SEP-SelfLearn-SS25/infrastructure-devenv/pkgs/container/infrastructure-devenv)whenever there is a new commit on the master branch."
 
 During the project’s early phase, the setup of the remote development server was delayed due to missing technical details and unclear communication.  
 After several iterations and team discussions, a stable and reproducible setup was achieved, which allowed smooth development and collaboration across all roles.  
+
+Adding new views to an existing database required using Prisma migrations to ensure that the database schema remained consistent and up-to-date with the application models.
 
 ---
 
