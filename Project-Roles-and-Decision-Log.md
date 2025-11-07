@@ -80,7 +80,15 @@ Adding new views to an existing database required using Prisma migrations to ens
 
 The Quality Assurance role ensured that all new analytics features met functional, technical, and usability standards.  
 The QA process combined automated testing, peer reviews, and visual consistency checks to maintain a high level of software quality.  
-Testing was conducted using Jest for unit-level validation and Cypress for end-to-end verification, ensuring that components such as the HeatMaps, tooltips, and interactive charts behaved as intended.  
+
+Unit tests with Jest were used to validate [student](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/blob/master/libs/data-access/database/src/lib/access/metrics/student-metrics.spec.ts)
+ and [course creator](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/blob/master/libs/data-access/database/src/lib/access/metrics/author-metrics.spec.ts)
+ metrics at the component level, ensuring individual functions behaved as expected. For end-to-end validation, Cypress tests were implemented for [student](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/blob/master/apps/site-e2e/src/e2e/student-metrics.cy.ts)
+ and [course creator](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/blob/master/apps/site-e2e/src/e2e/author-metrics.cy.ts)
+ workflows, verifying that key features such as HeatMaps, tooltips, and interactive charts functioned correctly in real-world scenarios. Additionally, [view tests](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/tree/master/libs/data-access/database/src/lib/access/metrics/view-tests)
+ were added to confirm that the database view logic executed as intended and returned accurate results.
+
+To support more effective development and testing, a substantial amount of [seed data](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/tree/master/libs/data-access/database/src/lib/demo/metrics) was added. This allowed developers to simulate realistic scenarios, verify application behavior, and ensure that features such as metrics, views, and interactive components functioned correctly under various conditions.
 
 In addition to functional testing, the team defined a color threshold system to guarantee consistent user experience within the HeatMaps.  
 Six activity levels were implemented, following the SelfLearn design system’s color palette (based on emerald-500).  
