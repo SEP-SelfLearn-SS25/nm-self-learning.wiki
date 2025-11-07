@@ -24,8 +24,7 @@ The main objective was to ensure that both students and course creators could vi
 Early in the project, the team decided to emphasize data transparency and interactivity as central design principles, forming the foundation for all subsequent architectural and implementation choices.  
 
 All requirements were managed and refined within [Jira](https://sep-selflearn.atlassian.net/jira/software/projects/SCRUM/summary), ensuring full traceability across project management, architecture, and testing tasks.  
-Each requirement was linked to corresponding development tickets and implementation components, allowing the team to maintain consistency between user expectations and technical realization.  
-Team discussions were held weekly via Discord, complemented by daily coordination through WhatsApp, ensuring rapid feedback cycles and quick clarification of evolving needs.  
+Each requirement was linked to its corresponding epic. To fulfill an epic, smaller features were created, each containing development tickets and implementation components, enabling the team to maintain alignment between user expectations and technical implementation. Team discussions were held weekly via Discord, complemented by daily coordination through WhatsApp, ensuring rapid feedback cycles and quick clarification of evolving needs.  
 
 To make stakeholder expectations tangible, the Requirements team created paper prototypes and Figma wireframes of the analytics dashboard and its key components, such as the Study HeatMaps and Personalized Feedback sections.  
 These visualizations helped the development team understand the intended interaction flow and served as a bridge between conceptual requirements and final UI implementation.  
