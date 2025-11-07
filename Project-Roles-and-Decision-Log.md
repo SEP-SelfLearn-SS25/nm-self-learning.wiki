@@ -41,7 +41,7 @@ The team decided to implement the analytics features—such as the Study HeatMap
 During early development, several visualization libraries were evaluated.  
 Initially, the Chart.HeatMap plugin was chosen, but it was later discovered that this library was incompatible with Chart.js v4.  
 The team therefore decided to migrate to the actively maintained chartjs-chart-matrix plugin, which offered stable support and ensured long-term compatibility.  
-This decision was formally documented in an Architecture Decision Record (ADR) to provide technical traceability and justification.  
+This decision was formally documented in an [Architecture Decision Record](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/blob/master/docs/arch/0011-Frontend-Decision.md) (ADR) to provide technical traceability and justification.  
 
 Another architectural challenge arose with the handling of timestamps from the PostgreSQL database, which were stored without time zone information.  
 This caused browsers to automatically convert timestamps to local times, resulting in incorrect displays in the frontend.  
@@ -50,6 +50,10 @@ To resolve this issue, a time normalization logic was implemented, ensuring cons
 The architecture also followed modular design principles: all analytics components were built as independent, reusable React modules located in  
 `libs/feature/analysis/src/lib/components`.  
 This ensured clear data flow between the frontend and backend via tRPC APIs, improved scalability, and simplified testing and maintenance.  
+
+The team evaluated options for a centralized overview of all data assets, including DataHub, OpenMetadata, Amundsen, and a simple spreadsheet. Based on criteria like setup effort, scalability, ingestion flexibility, and educational value, OpenMetadata was chosen. This provided a future-proof, extendable metadata catalog without the overhead of heavier platforms. The decision was documented as an [ADR](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/blob/master/docs/arch/0009-data-catalog-for-data-overview.md) for transparency.
+
+Another decision concerned where to calculate KPI metrics for the dashboard: in the database, backend, or frontend. Considering performance, consistency, maintainability, and frontend complexity, KPIs were calculated in the database layer using views/materialized views. This ensures a single source of truth, reduces duplication, and allows optimized execution close to the data. The decision was also documented as an [ADR](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/blob/master/docs/arch/0010-Location-of-KPI-Calculation.md).
 
 ---
 
