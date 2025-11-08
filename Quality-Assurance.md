@@ -37,7 +37,6 @@ In line with university QA guidelines, the quality management plan covered:
 | **Automated Testing** | Jest unit tests, Cypress end-to-end tests | Validated backend logic and frontend user interactions. |
 | **Code Review** | GitHub pull requests, peer reviews | Ensured code quality, consistency, and early bug detection. |
 | **Bug Tracking** | Jira issues, “Bug” label tracking | Structured bug management and prioritization. |
-| **CI/CD** | GitHub Actions integration | Automated test execution and lint checks before merging. |
 | **Documentation Review** | GitHub Wiki and ADR updates | Maintained alignment between documentation, implementation, and testing outcomes. |
 
 ---
