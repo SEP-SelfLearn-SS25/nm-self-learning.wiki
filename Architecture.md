@@ -2,7 +2,7 @@ The SelfLearn project is a brownfield system and architecture. We were responsib
 
 ### Module Structure
 
-<img width="1651" height="388" alt="SelfLearn-Modules drawio" src="https://github.com/user-attachments/assets/f9a2f71b-f79c-4cca-8dc7-bdd8be5c5ced" />
+<img width="2000" height="388" alt="SelfLearn-Modules drawio" src="https://github.com/user-attachments/assets/f9a2f71b-f79c-4cca-8dc7-bdd8be5c5ced" />
 
 ### Development Environment
 
