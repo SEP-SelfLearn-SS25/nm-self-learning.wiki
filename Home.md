@@ -80,17 +80,20 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 - **Lessons Learned**  
   [View Lessons Learned](./Lessons-Learned)
 
-- **Further Requirements Documentation**  
-  [View Requirements](./Requirements)
-
 - **Decision Log (by Roles)**  
   [View Decision Log](./Project-Roles-and-Decision-Log)
 
-- **Architecture**  
-  [View Architecture](./Architecture)
+- **Further Requirements Documentation**  
+  [View Requirements](./Further-Requirements-Documentation)
 
-- **Quality Assurance**  
-  [View Quality Assurance](./Quality-Assurance)
+- **Further Architecture Documentation**  
+  [View Architecture](./Further-Architecture-Documentation)
+
+- **Further Infrastructure Documentation**  
+  [View Infrastructure](./Further-Infrastructure-Documentation)
+
+- **Further Quality Assurance Documentation**  
+  [View Further Quality Assurance Documentation](./Further-Quality-Assurance-Documentation)
 
 - **Feature Overview**  
   [View Feature Overview](./Feature-Overview)
@@ -102,7 +105,7 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
   [View Student & Author (Course Creator) Metrics](./Student-&-Author-(Course-Creator)-Metrics)
 
 - **E2E Tests with Cypress**  
-  [E2E-Tests-with-Cypress](./E2E-Tests-with-Cypress)
+  [View E2E-Tests-with-Cypress](./E2E-Tests-with-Cypress)
 
 - **Support after Project Submission**  
-  [Support after Project Submission](Support-after-Project-Submission)
+  [View Support after Project Submission](Support-after-Project-Submission)
