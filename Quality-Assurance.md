@@ -71,6 +71,15 @@ Focus areas:
 - i18n verification (German/English text consistency).  
 - Tooltip and color scale accuracy in HeatMaps and Pie Charts.  
 
+### 4.4 View Testing
+To validate the correctness of metric query results inside the Data View / Prisma layer, dedicated view tests were executed. These tests ensure that extracted metric values from the database match the expected computed outcomes based on persisted event data.  
+Focus areas:
+- Verification of View Logic (e.g. aggregation correctness for Learning Time, Completion Rates, etc.).
+- Validation against realistic demo user scenarios (login/logout events, course completion sequences, quiz attempts).
+- Database availability checks (tests only execute if demo DB is running).
+- Cleanup and controlled test setup to ensure reproducibility and isolation of results.  
+The tests directly interact with Prisma views and assert that returned values match expected model-level semantics (e.g. 30 minutes learning time based on two event boundaries). 
+
 ---
 
 ## 5. Quality Assurance Roles and Responsibilities
@@ -113,18 +122,7 @@ Common bugs encountered:
 
 ---
 
-## 8. Continuous Integration (CI)
-
-A GitHub Actions pipeline was configured to automate testing and ensure high code quality:
-- Run lint and test commands on every pull request.  
-- Prevent merging if tests fail.  
-- Automatically deploy documentation updates from the Wiki repository.  
-
-This CI pipeline enforced discipline and reduced manual errors.
-
----
-
-## 9. Usability and Accessibility Testing
+## 8. Usability and Accessibility Testing
 
 - All components were checked against UI/UX Design Guidelines:  
   - Buttons, modals, and icons followed prescribed colors and structures.  
@@ -134,7 +132,7 @@ This CI pipeline enforced discipline and reduced manual errors.
 
 ---
 
-## 10. Traceability and Documentation
+## 9. Traceability and Documentation
 
 Every QA artifact was linked to:
 - A **Jira Ticket** (SCRUM-IDs)  
