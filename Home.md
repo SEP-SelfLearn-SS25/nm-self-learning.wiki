@@ -104,5 +104,5 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 - **E2E Tests with Cypress**  
   [E2E-Tests-with-Cypress](./E2E-Tests-with-Cypress)
 
-- **Support after Project Submission**
+- **Support after Project Submission**  
   [Support after Project Submission](Support-after-Project-Submission)
