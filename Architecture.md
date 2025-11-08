@@ -21,3 +21,5 @@ No CI/CD was used for our [SelfLearn project](https://github.com/SEP-SelfLearn-S
 The different technical infrastructure that was used and created is described in sufficient detail under [Project roles & Decision Log](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/wiki/Project-Roles-and-Decision-Log).
 
 ### Data Flow
+
+<img width="1111" height="571" alt="Data_Flow drawio" src="https://github.com/user-attachments/assets/357c1835-a5b5-4a58-a86a-220a9d57f23e" />
