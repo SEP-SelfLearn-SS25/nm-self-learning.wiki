@@ -53,7 +53,7 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 - **Course Creator Dashboard (Figma)**  
   [View Design](https://www.figma.com/design/oenFfYCgXZjbozNfgoqY63/Course-Creator-Dashboard?node-id=107-9&p=f&t=HU1eg1ldYDyjiGof-0)
 
-- **Project Documentation & Meetings (Figma Board)**  
+- **Project Documentation & Meetings (FigJam)**  
   [View Board](https://www.figma.com/board/wm4MEQTmqaMmUcKDLn8Gzo/General?node-id=82-1093&t=L3a5lZV33ILyCrY7-0)
 
 ---
