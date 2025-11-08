@@ -78,6 +78,7 @@ Focus areas:
 - Validation against realistic demo user scenarios (login/logout events, course completion sequences, quiz attempts).
 - Database availability checks (tests only execute if demo DB is running).
 - Cleanup and controlled test setup to ensure reproducibility and isolation of results.  
+
 The tests directly interact with Prisma views and assert that returned values match expected model-level semantics (e.g. 30 minutes learning time based on two event boundaries). 
 
 ---
