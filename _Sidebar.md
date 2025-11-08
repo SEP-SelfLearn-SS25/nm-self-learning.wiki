@@ -9,7 +9,7 @@
 [Requirements](Requirements)   
 [Architecture](Architecture)   
 [Further Infrastructure Documentation](Further-Infrastructure-Documentation)  
-[Quality Assurance](Quality-Assurance)  
+[Further Quality Assurance Documentation](Further-Quality-Assurance-Documentation)  
 
 ## Data & Analytics
 [Feature Overview](Feature-Overview)  
