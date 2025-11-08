@@ -7,7 +7,7 @@
 ## Core Documentation
 [Project Roles and Decision Log](Project-Roles-and-Decision-Log)  
 [Requirements](Requirements)   
-[Architecture](Architecture)   
+[Further Architecture Documentation](Further-Architecture-Documentation)   
 [Further Infrastructure Documentation](Further-Infrastructure-Documentation)  
 [Further Quality Assurance Documentation](Further-Quality-Assurance-Documentation)  
 
