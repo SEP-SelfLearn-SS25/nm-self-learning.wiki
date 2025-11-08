@@ -10,7 +10,7 @@ With the help of [Nx](https://nx.dev), the source repository has already been di
 
 ### Component & Connector Viewtype
 
-UML Diagramm
+<img width="1651" height="348" alt="SelfLearn-Connector drawio" src="https://github.com/user-attachments/assets/ce2f91b1-cad9-4867-a25e-ac36dd8f014e" />
 
 ### CI/CD
 
