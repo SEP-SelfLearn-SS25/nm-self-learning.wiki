@@ -9,7 +9,7 @@ Quality Assurance (QA) in this project aimed to ensure the reliability, function
 
 **Main QA objectives:**
 - Ensure all requirements (functional and non-functional) are correctly implemented and verifiable.  
-- Maintain high code quality through automated testing, reviews, and CI pipelines.  
+- Maintain high code quality through automated testing and reviews.  
 - Guarantee usability and accessibility through adherence to UI/UX guidelines.  
 - Continuously detect, document, and resolve issues through Jira and GitHub.
 
