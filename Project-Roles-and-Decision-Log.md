@@ -106,6 +106,8 @@ The Project Management role ensured structured collaboration, transparent commun
 The project followed agile principles, managed primarily through Jira, where all tasks were organized into sprints.  
 Tickets such as SCRUM-22 (Create Prototype of HeatMap), SCRUM-39 (ADR Frontend Library Decision), and SCRUM-8 (Implement Study Time HeatMap) provided clear links between planning, architecture, and testing. By connecting Jira and GitHub, it was also possible to backtrack from development to ticket and thus to the requirement at any time.  
 
+At the beginning of the project, we created an availability schedule in FigJam to record everyone's personal exams and vacation times. We updated this schedule at regular intervals.
+
 Weekly Discord meetings served to synchronize progress, clarify blockers, and discuss implementation details.  
 In addition, WhatsApp was used for day-to-day coordination, enabling quick updates and informal communication.  
 This hybrid approach allowed both structured planning and flexible problem-solving, which proved particularly valuable in remote collaboration.  
