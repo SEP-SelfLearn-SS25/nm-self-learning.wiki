@@ -104,7 +104,7 @@ Together, these measures established a transparent and collaborative quality cul
 
 The Project Management role ensured structured collaboration, transparent communication, and continuous alignment of tasks and milestones.  
 The project followed agile principles, managed primarily through Jira, where all tasks were organized into sprints.  
-Tickets such as SCRUM-22 (Create Prototype of HeatMap), SCRUM-39 (ADR Frontend Library Decision), and SCRUM-8 (Implement Study Time HeatMap) provided clear links between planning, architecture, and testing.  
+Tickets such as SCRUM-22 (Create Prototype of HeatMap), SCRUM-39 (ADR Frontend Library Decision), and SCRUM-8 (Implement Study Time HeatMap) provided clear links between planning, architecture, and testing. By connecting Jira and GitHub, it was also possible to backtrack from development to ticket and thus to the requirement at any time.  
 
 Weekly Discord meetings served to synchronize progress, clarify blockers, and discuss implementation details.  
 In addition, WhatsApp was used for day-to-day coordination, enabling quick updates and informal communication.  
