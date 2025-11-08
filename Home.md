@@ -80,7 +80,7 @@ Access is provided through `/learning-analytics`, with **role-based rendering**:
 - **Lessons Learned**  
   [View Lessons Learned](./Lessons-Learned)
 
-- **Requirements Specification**  
+- **Further Requirements Documentation**  
   [View Requirements](./Requirements)
 
 - **Decision Log (by Roles)**  
