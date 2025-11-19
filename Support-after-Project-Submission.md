@@ -8,3 +8,4 @@ After the project submission, a new requirement arose to ensure that the merge J
 * [fix: add fallback value](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/commit/b39089bc9e87ff59e91b02a76d30439fc86ce4da)
 * [fix: module import](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/commit/9168f0e5bde332b456820227e15404e7b4e70120)
 * [Merge remote-tracking branch 'main-repo/master'](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/commit/c3ff6a3e4ad60c83870e357d171a38f28222a14f)
+* [fix: type errors](https://github.com/SEP-SelfLearn-SS25/nm-self-learning/commit/e3f11e035157b68a2aba490f3995936c1477ea46)
